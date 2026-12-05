@@ -1,0 +1,7 @@
+import { Copy, ArrowUpRight, TicketPercent } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { storeUrls } from '@/services/products';
+import { StoreMark } from './product-card';
+import { copyText } from './state';
+export const coupons=[{store:'Shopee',code:'ACHOU15',title:'15% OFF',description:'Em produtos selecionados',rule:'Compras a partir de R$ 99'},{store:'Amazon',code:'AGORA10',title:'R$ 10 OFF',description:'Uma economia extra na sua compra',rule:'Compras a partir de R$ 100'},{store:'Mercado Livre',code:'OFERTA20',title:'20% OFF',description:'Para encontrar seu próximo achadinho',rule:'Limitado a R$ 50 de desconto'},{store:'Magalu',code:'MAGALU10',title:'10% OFF',description:'Em eletrônicos e itens para casa',rule:'Produtos selecionados'}];
+export function Coupons({compact=false}:{compact?:boolean}){return <div className="coupons-grid">{coupons.slice(0,compact?3:4).map(c=><article className="coupon-card" key={c.code}><div className="coupon-heading"><StoreMark name={c.store}/><TicketPercent size={24}/></div><h3>{c.title}</h3><p>{c.description}</p><small>{c.rule} · Cupom demonstrativo</small><Button variant="coupon" onClick={()=>copyText(c.code)}><span>{c.code}</span><Copy size={15}/>Copiar código</Button><Button variant="link" asChild><a href={storeUrls[c.store]} rel="sponsored noopener noreferrer" target="_blank">Ir para a loja<ArrowUpRight size={14}/></a></Button></article>)}</div>;}

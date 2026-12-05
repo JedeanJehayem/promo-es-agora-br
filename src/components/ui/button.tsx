@@ -16,6 +16,12 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        community: "bg-savings text-primary-foreground hover:bg-savings/90 font-semibold",
+        hero: "bg-hero-ink text-hero-paper hover:bg-hero-ink/90 font-semibold",
+        favorite: "bg-card/95 text-muted-foreground hover:text-primary shadow-sm",
+        coupon: "bg-savings-soft text-savings border border-savings/25 hover:border-savings font-semibold",
+        selected: "bg-accent text-primary border border-primary/20 font-semibold",
+        filter: "bg-card text-muted-foreground border border-border hover:bg-accent hover:text-primary",
       },
       size: {
         default: "h-9 px-4 py-2",

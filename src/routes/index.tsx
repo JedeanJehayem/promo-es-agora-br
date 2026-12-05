@@ -1,23 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { Catalog, LoadingCatalog } from '@/components/deals/catalog';
+import { productsQuery } from '@/services/products';
+import { pageHead } from '@/services/seo';
+export const Route=createFileRoute('/')({loader:({context})=>context.queryClient.ensureQueryData(productsQuery),head:()=>pageHead('Ofertas, cupons e achadinhos','Descubra ofertas selecionadas de Amazon, Shopee, Mercado Livre e Magalu. Seu próximo achadinho está aqui.'),pendingComponent:LoadingCatalog,component:Index});
+function Index(){return <Catalog home/>;}
